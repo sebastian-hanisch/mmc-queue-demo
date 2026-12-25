@@ -42,12 +42,12 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zeiten bei 3 min Abfertigung je Sp
 |---|---|
 | Was sagt Erlang C? | 4 Spuren, ρ = 80 %: 60 % der Lkw warten, im Mittel 2.2 min. 4 Spuren, ρ = 90 %: **79 % warten, 5.9 min**. 16 Spuren, ρ = 95 %: 78 % warten, 2.9 min. |
 | Was bringt die gemeinsame Schlange? | Wartezeit bei c getrennten gegen eine gemeinsame Schlange, ρ = 90 %: c = 2 **2.1×**, c = 4 **4.6×**, c = 8 **10×**, c = 16 **24×**. Bei ρ = 50 %: c = 2 3×, c = 4 11.5×, c = 8 **68×**. Mit einer Spur gibt es nichts zu poolen (Faktor 1). |
-| Wie viele Spuren braucht ein Gate (Ziel: im Mittel höchstens 1 min Wartezeit)? | Angebot a = 2: **4 Spuren** (Auslastung 50 %), a = 5: 7 (71 %), a = 10: 12 (83 %), a = 20: 22 (91 %), a = 50: 53 (94 %), a = 100: **103** (97 %), a = 200: 203 (98 %). Große Gates brauchen nur wenige Spuren mehr als das Angebot (a = 100: 3, a = 200: 3, a = 2: 2). |
+| Wie viele Spuren braucht ein Gate (Ziel: im Mittel höchstens 1 min Wartezeit)? | Angebot a = 2: **4 Spuren** (Auslastung 50 %), a = 5: 7 (71 %), a = 10: 12 (83 %), a = 20: 22 (91 %), a = 50: 53 (94 %), a = 100: **103** (97 %), a = 200: 203 (99 %). Große Gates brauchen nur wenige Spuren mehr als das Angebot (a = 100: 3, a = 200: 3, a = 2: 2). |
 | Und die Faustregel „höchstens 80 % Auslastung“? | Sie ist **für kleine Gates zu knapp**: a = 2 ergibt 3 Spuren und 1.3 min Wartezeit (Ziel 1 min verfehlt); a = 5 trifft genau (7 Spuren). Für große Gates ist sie **zu großzügig**: a = 10: 13 statt 12, a = 20: 25 statt 22, a = 50: 63 statt 53, a = 100: 125 statt 103. |
 | Trifft das naive 95-%-Intervall bei mehr Spuren? | **Nein, in keiner der 120 Zellen** (5 Spurzahlen × 4 Auslastungen × 6 Lauflängen) häufiger als in 51 % der Fälle. Bei ρ = 90 % und 10 000 Lkw für c = 1, 2, 4, 8, 16 in 8–11 % der Fälle. |
-| Und Batch Means? | Bei ρ = 90 % und 10 000 Lkw mit 20 Batches 81–84 % für alle Spurzahlen; bei ρ = 95 % und 50 000 Lkw 83–87 %. **5 Batches sind in 117 von 120 Zellen mindestens so gut wie 20**; bei 50 000 Lkw und ρ ≤ 90 % trifft das Intervall mit 5 Batches in mindestens 91 % der Fälle. |
-| Schrumpft die Streuung eines Laufs mit mehr Spuren? | **Nein, sie wächst**: relative Standardabweichung der Wartezeit bei ρ = 90 % und 10 000 Lkw 21 % (c = 1), 21 %, 21 %, 24 % (c = 8), **31 %** (c = 16). |
-| Startverzerrung bei kurzen Läufen? | ρ = 95 %, 1 000 Lkw: Mittelwert für alle Spurzahlen 27–33 % unter der Formel; bei 50 000 Lkw im Rauschen. Bei ρ = 90 % (Voreinstellung und Presets) und 10 000 Lkw höchstens 2.5 % unter der Formel (Standardfehler des Mittels rund 1 Prozentpunkt), bei 1 000 Lkw 9–16 %. Die Läufe starten bewusst leer und werten alles aus (das Thema von Stück 2), ohne Einschwingzeit: Die Anzeige „simuliert gegen Formel“ liegt bei kurzen Läufen hoher Auslastung zu niedrig. |
+| Und Batch Means? | Bei ρ = 90 % und 10 000 Lkw mit 20 Batches 81–84 % für alle Spurzahlen; bei ρ = 95 % und 50 000 Lkw 83–87 %. **5 Batches treffen in 116 von 120 Zellen mindestens so oft wie 20** (in den übrigen 4 höchstens 1.25 Punkte seltener); bei 50 000 Lkw und ρ ≤ 90 % trifft das Intervall mit 5 Batches in mindestens 91 % der Fälle. |
+| Schrumpft die Streuung eines Laufs mit mehr Spuren? | **Relativ zur mittleren Wartezeit nicht, sie wächst**: relative Standardabweichung der Wartezeit bei ρ = 90 % und 10 000 Lkw 21 % (c = 1), 21 %, 21 %, 24 % (c = 8), **31 %** (c = 16). |
+| Startverzerrung bei kurzen Läufen? | ρ = 95 %, 1 000 Lkw: Mittelwert für alle Spurzahlen 27–33 % unter der Formel; bei 50 000 Lkw im Rauschen. Bei ρ = 90 % (Voreinstellung und Presets) und 10 000 Lkw höchstens 2.6 % unter der Formel (Standardfehler des Mittels 1 bis 1.5 Prozentpunkte), bei 1 000 Lkw 9–16 %. Die Läufe starten bewusst leer und werten alles aus (das Thema von Stück 2), ohne Einschwingzeit: Die Anzeige „simuliert gegen Formel“ liegt bei kurzen Läufen hoher Auslastung zu niedrig. |
 
 ## Befunde und Korrekturen gegenüber dem Plan
 
@@ -55,7 +55,7 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zeiten bei 3 min Abfertigung je Sp
   zeigte 20–25 % und sah unabhängig von c aus. Die vollständige Messreihe bis c = 16 zeigt: **sie wächst leicht mit c**
   (ρ = 90 %: 21 % bis 31 %) und bei ρ = 50 % deutlich (5 % bei c = 1, 51 % bei c = 16, weil dort fast kein Lkw mehr wartet und der
   Mittelwert aus wenigen Ereignissen besteht).
-- **Zusätzlich gefunden: Weniger, längere Batches** sind auch hier besser (siehe Befund oben), wie in output-analysis-demo.
+- **Zusätzlich gefunden: Weniger, längere Batches** treffen auch hier in 116 von 120 Zellen mindestens so oft (siehe Befund oben), wie in output-analysis-demo.
 - **Zwei Fehler im Bau, im Test gefangen:** `p_n` lief für große n über (`int too large to convert to float`), jetzt über
   p_c·ρ^(n−c); und ein Satz-Komma wurde von einem Tausender-`replace` in einen Punkt verwandelt, jetzt gesichert durch einen
   Quelltext-Test.
@@ -64,8 +64,8 @@ Alle Zahlen stehen in `tests/test_claims.py`; Zeiten bei 3 min Abfertigung je Sp
 
 - Die Auslastung gilt je Spur, bei gleichem Angebot ändert sich also mit c die Zahl der Spuren und nicht die Last je Spur;
   der Vergleich „eine gemeinsame gegen c getrennte“ hält die Gesamtkapazität gleich.
-- „Getrennte Schlangen“ heißt hier **zufällige Zuteilung**. Wählen Kunden die kürzeste Schlange, liegt das Ergebnis zwischen
-  beiden Fällen; das ist nicht Gegenstand dieses Stücks, sondern von
+- „Getrennte Schlangen“ heißt hier **zufällige Zuteilung**. Was passiert, wenn Kunden die kürzeste Schlange wählen, ist hier
+  nicht gemessen; das ist nicht Gegenstand dieses Stücks, sondern von
   [power-of-d-demo](https://github.com/sebastian-hanisch/power-of-d-demo) (Stück 7).
 - Alle Spuren sind gleich schnell, und die Schlange ist FIFO ohne Prioritäten.
 - Der Spurbedarf rechnet mit der **mittleren** Wartezeit; Ziele wie „95 % der Lkw warten höchstens 5 min“ führen zu anderen
@@ -122,10 +122,12 @@ Vollständigkeit der vorgerechneten Datei, Presets/Permalink, AppTest-Rauchtests
 
 ## Literatur
 
-- Erlang, A. K. (1917): Løsning af nogle Problemer fra Sandsynlighedsregningen af Betydning for de automatiske Telefoncentraler.
-  *Elektroteknikeren* (Kopenhagen); enthält die Formeln für Verlust und Wartezeit.
-- Kiefer, J., Wolfowitz, J. (1955): On the theory of queues with many servers. *Transactions of the American Mathematical Society*
-  78, 1–18.
+- Adan, I., Resing, J.: [Queueing Systems](https://www.win.tue.nl/~iadan/queueing.pdf) (Vorlesungsskript): Little (3.4),
+  PASTA (3.5), M/M/c (Kapitel 5).
+- Gans, N., Koole, G., Mandelbaum, A. (2003): Telephone call centers: tutorial, review, and research prospects. *Manufacturing &
+  Service Operations Management* 5(2), 79–141, §4.1.1 (Wurzel-Personalregel; die Arbeit von Halfin und Whitt nicht selbst gelesen).
+- Blanchet, J., Pei, Y., Sigman, K.: [Exact sampling for some multi-dimensional queueing models with renewal input](https://arxiv.org/abs/1512.07284),
+  arXiv:1512.07284, §2 (Kiefer-Wolfowitz-Rekursion; die Arbeit von Kiefer und Wolfowitz von 1955 nicht selbst gelesen).
 
 ## Lokal ausführen
 

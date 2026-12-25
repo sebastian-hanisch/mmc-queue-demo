@@ -48,7 +48,7 @@ st.markdown(
     """
 Das **Terminal-Gate** aus Stück 1 bekommt **c gleich schnelle Spuren**; wartende Lkw stehen in **einer gemeinsamen
 Schlange** (FIFO) und rücken auf die nächste freie Spur nach. Das ist die **M/M/c-Schlange**, ihre Warteformel heißt
-**Erlang C**. Die Kernaussage: **Eine gemeinsame Schlange ist viel besser als c getrennte**, und der Gewinn wächst mit
+**Erlang C**. Die Kernaussage: **Mit einer gemeinsamen Schlange wartet man im Mittel kürzer als mit c getrennten** (Zuteilung zufällig), und der Gewinn wächst mit
 der Spurzahl (**Pooling**). Außerdem darf ein großes Gate bei gleichem Service **heißer gefahren** werden als ein kleines.
 Weiter unten: wie viele Spuren eine Ziel-Wartezeit verlangt, und ob die Intervall-Probleme aus Stück 2 bei mehr Spuren
 verschwinden.
@@ -298,10 +298,10 @@ st.markdown(
 | **Abfertigungsdauer exponentiell** | Die Wartezeit hängt von der Streuung der Dauer ab; Erlang C gilt dann nicht mehr. | **[M/G/1, Kingman-Näherung](https://sebastianhanisch-mg1-kingman-demo.streamlit.app/)** |
 | **Unbegrenzte Schlange** | Stellplätze sind knapp: wer bei voller Zufahrt ankommt, geht verloren. Das Gegenstück ohne Warten heißt Erlang B; `ems_demo` prüft sich an dieser Formel. | **[M/M/c/c (Erlang B)](https://sebastianhanisch-erlang-b-demo.streamlit.app/)** |
 | **Unendliche Geduld** | Niemand dreht um. Mit Abwanderung bleibt auch bei Überlast ein Gleichgewicht. | **[Erlang A](https://sebastianhanisch-erlang-a-demo.streamlit.app/)** |
-| **Konstante Ankunftsrate** | Echte Gates haben Morgenspitzen; die Gleichgewichtsformel mit dem Tagesmittel unterschätzt die Spitze. | **[Wurzel-Personalregel (Halfin-Whitt)](https://sebastianhanisch-square-root-staffing-demo.streamlit.app/)**, **[zeitvariable Ankünfte](https://sebastianhanisch-time-varying-arrivals-demo.streamlit.app/)** |
-| **Eine gemeinsame Schlange, kein Kunde wählt** | Wählen Kunden selbst eine Spur (kürzeste Schlange), liegt das Ergebnis zwischen „getrennt“ und „gemeinsam“. Hier gibt es nur die zufällige Zuteilung als Gegenbeispiel. | **[Power-of-d-Choices](https://sebastianhanisch-power-of-d-demo.streamlit.app/)** |
+| **Konstante Ankunftsrate** | Bei einer Morgenspitze unterschätzt die Gleichgewichtsformel mit dem Tagesmittel die Wartezeit in der Spitze. | **[Wurzel-Personalregel (Halfin-Whitt)](https://sebastianhanisch-square-root-staffing-demo.streamlit.app/)**, **[zeitvariable Ankünfte](https://sebastianhanisch-time-varying-arrivals-demo.streamlit.app/)** |
+| **Eine gemeinsame Schlange, kein Kunde wählt** | Wählen Kunden selbst eine Spur (kürzeste Schlange), gelten die Zahlen für „getrennt“ nicht. Hier ist nur die zufällige Zuteilung gemessen. | **[Power-of-d-Choices](https://sebastianhanisch-power-of-d-demo.streamlit.app/)** |
 | **Alle Lkw gleich wichtig** | Eilige Lkw brauchen Vorfahrt; das verschiebt die Wartezeit zwischen den Klassen. | **[Prioritätsklassen](https://sebastianhanisch-priority-queue-demo.streamlit.app/)** |
-| **Alle Spuren gleich schnell** | Mit unterschiedlich schnellen Spuren gibt es keine einfache Formel mehr. | kein Folgestück |
+| **Alle Spuren gleich schnell** | Die Formeln dieser Seite setzen gleich schnelle Spuren voraus. | kein Folgestück |
 """
 )
 st.caption(

@@ -55,7 +55,7 @@ def test_erlang_c_values_quoted_in_readme():
 
 def test_staffing_table_quoted_in_readme():
     """README (Ziel 1 min): a = 2 -> 4 Spuren (50 %), 5 -> 7 (71 %), 10 -> 12 (83 %), 20 -> 22 (91 %), 50 -> 53 (94 %),
-    100 -> 103 (97 %), 200 -> 203 (98 %); die 80-%-Faustregel: 3 (zu wenig, 1.3 min), 7, 13, 25, 63, 125, 250."""
+    100 -> 103 (97 %), 200 -> 203 (99 %); die 80-%-Faustregel: 3 (zu wenig, 1.3 min), 7, 13, 25, 63, 125, 250."""
     expected = {2: (4, 0.50), 5: (7, 0.71), 10: (12, 0.83), 20: (22, 0.91), 50: (53, 0.94), 100: (103, 0.97), 200: (203, 0.985)}
     for a, (c, rho) in expected.items():
         row = E.staffing_row(a, 1)
@@ -86,13 +86,13 @@ def test_naive_coverage_at_90_percent_utilisation_is_the_same_for_every_lane_cou
 
 def test_batch_means_coverage_quoted_in_readme():
     """README: Batch Means (20) bei ρ = 90 %, 10 000 Lkw: 81–84 % für alle Spurzahlen; bei ρ = 95 %, 50 000 Lkw: 83–87 %;
-    5 Batches sind in 117 von 120 Zellen mindestens so gut wie 20; bei 50 000 Lkw und ρ ≤ 90 % trifft 5 Batches in ≥ 91 %."""
+    5 Batches treffen in 116 von 120 Zellen mindestens so oft wie 20 (sonst höchstens 1,25 Punkte seltener); bei 50 000 Lkw und ρ ≤ 90 % trifft 5 Batches in ≥ 91 %."""
     c90 = [cell(c, 90, 10000)["batch20"]["cover"] for c in C.GRID_C]
     assert min(c90) > 0.77 and max(c90) < 0.88
     c95 = [cell(c, 95, 50000)["batch20"]["cover"] for c in C.GRID_C]
     assert min(c95) > 0.79 and max(c95) < 0.90
-    ge = sum(1 for x in PRE["coverage"] if x["variants"]["batch5"]["cover"] >= x["variants"]["batch20"]["cover"] - 0.02)
-    assert ge >= 112
+    diff = [x["variants"]["batch5"]["cover"] - x["variants"]["batch20"]["cover"] for x in PRE["coverage"]]
+    assert sum(1 for d in diff if d >= 0) == 116 and min(diff) == pytest.approx(-0.0125)
     assert min(cell(c, rho, 50000)["batch5"]["cover"] for c in C.GRID_C for rho in (50, 80, 90)) > 0.87
 
 
@@ -106,9 +106,9 @@ def test_run_to_run_spread_does_not_shrink_with_more_lanes():
 
 
 def test_start_bias_is_small_at_the_default_run_length_and_large_at_short_runs():
-    """README: ρ = 90 %, 10 000 Lkw (Voreinstellung, Presets): höchstens 2.5 % unter der Formel; 1 000 Lkw: 9-16 % darunter."""
+    """README: ρ = 90 %, 10 000 Lkw (Voreinstellung, Presets): höchstens 2.6 % unter der Formel; 1 000 Lkw: 9-16 % darunter."""
     for c in C.GRID_C:
-        assert -3.5 < cell(c, 90, 10000)["naive"]["bias_pct"] < 1.5
+        assert -2.6 < cell(c, 90, 10000)["naive"]["bias_pct"] < 1.5
         assert -20 < cell(c, 90, 1000)["naive"]["bias_pct"] < -7
 
 
